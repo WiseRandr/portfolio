@@ -67,6 +67,16 @@ function lastReceived(progress: number) {
   return shown;
 }
 
+/** What a view shows at this point in the timeline, in words. */
+function describe(kind: Kind, progress: number) {
+  if (progress >= 1) return "at the pickup point";
+  if (kind === "smooth") return "moving between updates along the route";
+  if (progress >= SAMPLES[MISSING + 1] && progress < SAMPLES[MISSING + 2]) return "jumped ahead past the missing update";
+  if (progress >= SAMPLES[MISSING] && progress < SAMPLES[MISSING + 1])
+    return "one update was not received, so it still shows an older location";
+  return "waiting at the last location it received";
+}
+
 const toPoints = (points: Point[]) => points.map((p) => `${p.x},${p.y}`).join(" ");
 
 const MISSING_POINT = locate(SAMPLES[MISSING]).point;
@@ -339,7 +349,20 @@ export function LiveTrackingDemo() {
     setPlaying((value) => !value);
   };
 
+  // Moving the timeline pauses playback and shows that exact moment, so every
+  // step can be inspected without motion.
+  const scrub = (value: number) => {
+    interacted.current = true;
+    setPlaying(false);
+    setStarted(true);
+    progressRef.current = value;
+    setProgress(value);
+  };
+
   const arrived = progress >= 1;
+  const percent = Math.round(progress * 100);
+  const delayedStatus = describe("delayed", progress);
+  const smoothStatus = describe("smooth", progress);
   const buttonClass =
     "rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium text-ink hover:border-ink-faint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -352,10 +375,31 @@ export function LiveTrackingDemo() {
           </button>
           <span className="text-sm text-ink-muted">Both views follow the same simulated timeline.</span>
         </div>
+        <div className="mt-4 grid gap-2 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-4">
+          <label htmlFor={`${id}-timeline`} className="text-sm font-medium text-ink">
+            Timeline
+          </label>
+          <input
+            id={`${id}-timeline`}
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={percent}
+            onChange={(event) => scrub(Number(event.target.value) / 100)}
+            aria-valuetext={`${percent}% of the approach. Delayed view: ${delayedStatus}. Smooth view: ${smoothStatus}.`}
+            className="h-6 w-full min-w-0 cursor-pointer accent-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          />
+        </div>
+        <div className="mt-3 text-sm leading-relaxed text-ink-muted">
+          <span className="font-medium text-ink">Delayed:</span> {delayedStatus}.{" "}
+          <span className="font-medium text-ink">Smooth:</span> {smoothStatus}.
+        </div>
         {reducedMotion && !started && (
           <div className="mt-3 text-sm text-ink-faint">
             Motion is off because your device prefers reduced motion. Both views show the same moment, just after the
-            delayed view skipped a missing update. Press Play approach to run it.
+            delayed view skipped a missing update. Move the timeline to step through it, or press Play approach to run
+            it.
           </div>
         )}
         <div aria-live="polite" className="sr-only">
@@ -370,8 +414,9 @@ export function LiveTrackingDemo() {
         </div>
       </div>
       <figcaption id={`${id}-caption`} className="mt-3 text-sm leading-relaxed text-ink-faint">
-        Illustrative reconstruction—not the production interface or measured performance. Fictional data and
-        simulated motion explain the tracking problem.
+        Portfolio demo built for this case study: an illustrative reconstruction, not the production interface or
+        measured performance. Fictional data and simulated motion explain the tracking problem. The timeline works with
+        arrow keys, Page Up, Page Down, Home and End.
       </figcaption>
     </figure>
   );

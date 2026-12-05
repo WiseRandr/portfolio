@@ -21,8 +21,8 @@ export const caseStudies: CaseStudy[] = [
     period: "2024 – 2026",
     role: "Lead Frontend Engineer (part-time)",
     summary:
-      "Led five engineers across rider and driver apps, a NestJS API and an ops dashboard. Moved live driver locations to Redis and ride requests, driver acceptance and payments onto job queues.",
-    stack: ["React Native", "TypeScript", "Redux", "NestJS", "Redis", "Stripe", "Google Navigation SDK"],
+      "Built the web operations dashboard and led five engineers across it, the rider and driver apps and a NestJS API. Moved live driver locations to Redis and ride requests, driver acceptance and payments onto job queues.",
+    stack: ["TypeScript", "Tailwind CSS", "shadcn/ui", "React Native", "Redux", "NestJS", "Redis", "Stripe"],
     outcome: "Completed rides: 4–5 → 20–30 a day, alongside marketing outreach",
     status: "published",
   },
@@ -45,8 +45,8 @@ export const caseStudies: CaseStudy[] = [
     period: "2021 – 2022",
     role: "Frontend Engineer (full-time)",
     summary:
-      "Contributed to a hybrid-work scheduler (React Native app, React dashboard, NestJS API) where schedules follow each company's policies and group visibility. Helped set up Kafka-queued imports and a Neo4j read model.",
-    stack: ["React Native", "React", "NestJS", "PostgreSQL", "Neo4j", "Kafka"],
+      "Contributed to a hybrid-work scheduler (React Native app and React dashboard in TypeScript, NestJS API) where schedules follow each company's policies and group visibility. Helped set up Kafka-queued imports and a Neo4j read model.",
+    stack: ["TypeScript", "React Native", "React", "NestJS", "PostgreSQL", "Neo4j", "Kafka"],
     outcome: "Configurable policies, not hard-coded rules",
     status: "published",
   },
@@ -57,8 +57,8 @@ export const caseStudies: CaseStudy[] = [
     period: "2020 – 2021",
     role: "Frontend Engineer (contract), project lead",
     summary:
-      "Led the rebuild of a legacy PHP study-plan store in Next.js: customers configure a course, preview their plan immediately and follow their enrolment status.",
-    stack: ["Next.js", "React", "API routes", "MongoDB", "Vercel"],
+      "Led the rebuild of a legacy PHP study-plan store in Next.js and TypeScript: customers configure a course, preview their plan immediately and follow their enrolment status.",
+    stack: ["Next.js", "TypeScript", "React", "API routes", "MongoDB", "Vercel"],
     outcome: "Delivered within 6 months",
     status: "published",
   },

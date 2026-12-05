@@ -4,6 +4,8 @@ COMIN is a ride-hailing platform: riders book a trip, and drivers pick them up a
 
 I joined as Lead Frontend Engineer (part-time) and led a team of five engineers across all four parts. Frontend is my specialism; on this project I also designed and built the live-location and queueing changes described below. I was responsible for engineering delivery and reliability as the operational load changed; I didn't own rider or driver acquisition, or marketing.
 
+On the web side, I built and maintained the dashboard the operations team used to run the service day to day, with Tailwind CSS, shadcn/ui components and CSS animations.
+
 **Operating context.** During the early production period, the platform had approximately 1,000 rider accounts and 1,000 driver accounts. On a typical day, roughly 50–70 riders were active and around 170 drivers connected over the course of the day, not all at the same time, while they waited for requests. These are approximate figures from memory, not audited analytics or current totals.
 
 ## The problem
@@ -27,11 +29,11 @@ How current the location data is and how the app draws movement between updates 
 ## My role
 
 - **Team leadership:** led five engineers and split the work across the team.
+- **Operations dashboard:** built and maintained the operations team's web dashboard. Tailwind CSS, shadcn/ui and the CSS animations are on this dashboard only; the mobile apps are React Native and use none of them.
 - **System design:** revised the design when the apps started freezing and driver positions started jumping.
 - **Built myself:** the Redis live-location store and driver-position flow, and the job queues for ride requests, driver acceptance and payments.
 - **Mobile apps:** maintained the rider and driver apps, created the shared module they both use, and reworked the start-up flow. I also helped with the Navigation SDK integration a teammate built.
 - **API and payments:** maintained the NestJS API and worked on the Stripe payment system.
-- **Operations dashboard:** built and maintained the web dashboard the operations team used to run the service day to day, with Tailwind CSS, shadcn/ui components and CSS animations. (The mobile apps are React Native and use none of these.)
 - **Launch:** took the product live with the owner.
 
 ## Key decisions and trade-offs

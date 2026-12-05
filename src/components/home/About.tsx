@@ -11,8 +11,8 @@ export function About() {
           <div className="space-y-4 text-lg leading-relaxed text-ink-muted">
             <p>
               I&apos;ve spent more than eight years building web and mobile products, the last six with remote teams
-              based in France, Cyprus and Hong Kong. Most recently I led five engineers on a ride-hailing platform:
-              rider and driver apps, a NestJS API and an ops dashboard.
+              based in France, Cyprus and Hong Kong. At COMIN, I led five engineers across the rider and driver apps,
+              the NestJS API, and the web operations dashboard.
             </p>
             <p>
               My depth is the frontend: React, Next.js, React Native and TypeScript. My work also reaches behind it. I

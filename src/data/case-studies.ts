@@ -9,7 +9,10 @@ export type CaseStudy = {
   role: string;
   summary: string;
   stack: string[];
+  /** Full outcome, shown in the case-study header. */
   outcome: string;
+  /** Short label for the homepage card (about 30 characters, one line). */
+  highlight: string;
   status: "draft" | "published";
 };
 
@@ -24,6 +27,7 @@ export const caseStudies: CaseStudy[] = [
       "Built the web operations dashboard and led five engineers across it, the rider and driver apps and a NestJS API. Moved live driver locations to Redis and ride requests, driver acceptance and payments onto job queues.",
     stack: ["TypeScript", "Tailwind CSS", "shadcn/ui", "React Native", "Redux", "NestJS", "Redis", "Stripe"],
     outcome: "Completed rides: 4–5 → 20–30 a day, alongside marketing outreach",
+    highlight: "Led a team of 5 engineers",
     status: "published",
   },
   {
@@ -36,6 +40,7 @@ export const caseStudies: CaseStudy[] = [
       "Built offline features for a React Native crew app: downloaded voyage documents open at sea, and allotment requests made offline wait on the device until the app reopens online. Proposed the middleware API the team adopted.",
     stack: ["React Native", "TypeScript", "Redux-Saga", "React Native Keychain"],
     outcome: "Downloaded documents open offline",
+    highlight: "Usable offline at sea",
     status: "published",
   },
   {
@@ -48,6 +53,7 @@ export const caseStudies: CaseStudy[] = [
       "Contributed to a hybrid-work scheduler (React Native app and React dashboard in TypeScript, NestJS API) where schedules follow each company's policies and group visibility. Helped set up Kafka-queued imports and a Neo4j read model.",
     stack: ["TypeScript", "React Native", "React", "NestJS", "PostgreSQL", "Neo4j", "Kafka"],
     outcome: "Configurable policies, not hard-coded rules",
+    highlight: "Configurable per company",
     status: "published",
   },
   {
@@ -60,6 +66,7 @@ export const caseStudies: CaseStudy[] = [
       "Led the rebuild of a legacy PHP study-plan store in Next.js and TypeScript: customers configure a course, preview their plan immediately and follow their enrolment status.",
     stack: ["Next.js", "TypeScript", "React", "API routes", "MongoDB", "Vercel"],
     outcome: "Delivered within 6 months",
+    highlight: "Delivered within 6 months",
     status: "published",
   },
 ];

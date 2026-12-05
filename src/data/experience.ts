@@ -16,7 +16,7 @@ export const experience: Role[] = [
     location: "France · Remote",
     highlights: [
       "Built and maintained the web dashboard used by ride-hailing operators, using Tailwind CSS, shadcn/ui and CSS animations",
-      "Led a team of 5 engineers across the dashboard, the rider and driver apps and a NestJS API, with ~2,000 rider and driver accounts in early production",
+      "Led five engineers across the operations dashboard, two React Native and TypeScript apps, and a NestJS API. Reviewed code, mentored teammates through feedback, and tested with Jest.",
       "Reworked live-ride handling with Redis for driver locations and job queues for ride requests, driver acceptance and payments; within two months, alongside marketing outreach, completed rides rose from 4–5 to 20–30 a day",
       "Helped integrate the Google Maps Navigation SDK so drivers navigate in-app, with route drawing and rerouting handled by the SDK",
     ],
@@ -29,6 +29,7 @@ export const experience: Role[] = [
     location: "Cyprus · Remote",
     highlights: [
       "Built features for a React Native app used by seafarers and captains (sailing documents, payslips, voyage agendas, allotments), including offline access to downloaded documents and allotment requests held on the device until the app reopens online",
+      "Reviewed code, mentored teammates through review feedback, and tested with Jest while delivering features for the TypeScript crew app.",
       "Proposed a middleware API, built and adopted by the team, giving the app one consistent entry point to Marlow's many services",
     ],
     caseStudy: "marlow-offline-first-app",

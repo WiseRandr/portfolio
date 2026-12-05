@@ -55,6 +55,8 @@ export const principles = [
 ] as const;
 
 export const skills = {
+  // Work-history practices at COMIN and Marlow (Wise, 2026-12-05), not this site's tooling.
+  practices: ["Jest", "Code review", "Mentorship"],
   core: ["React", "Next.js", "TypeScript", "React Native", "JavaScript", "HTML", "CSS", "Tailwind CSS", "UI performance", "Responsive design"],
   alsoWith: [
     "Node.js",

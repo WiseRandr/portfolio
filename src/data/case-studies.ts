@@ -25,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Lead Frontend Engineer (part-time)",
     summary:
       "Built the web operations dashboard and led five engineers across it, the rider and driver apps and a NestJS API. Moved live driver locations to Redis and ride requests, driver acceptance and payments onto job queues.",
-    stack: ["TypeScript", "Tailwind CSS", "shadcn/ui", "React Native", "Redux", "NestJS", "Redis", "Stripe"],
+    stack: ["TypeScript", "Tailwind CSS", "shadcn/ui", "React Native", "Redux", "NestJS", "Redis", "Stripe", "Jest"],
     outcome: "Completed rides: 4–5 → 20–30 a day, alongside marketing outreach",
     highlight: "Led a team of 5 engineers",
     status: "published",
@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
     role: "Frontend Engineer (contract)",
     summary:
       "Built offline features for a React Native crew app: downloaded voyage documents open at sea, and allotment requests made offline wait on the device until the app reopens online. Proposed the middleware API the team adopted.",
-    stack: ["React Native", "TypeScript", "Redux-Saga", "React Native Keychain"],
+    stack: ["React Native", "TypeScript", "Redux-Saga", "React Native Keychain", "Jest"],
     outcome: "Downloaded documents open offline",
     highlight: "Usable offline at sea",
     status: "published",

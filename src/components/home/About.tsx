@@ -33,6 +33,10 @@ export function About() {
               <h3 className="text-sm uppercase tracking-[0.14em] text-ink-faint">Debugging and audits</h3>
               <p className="mt-2 text-ink-muted">{skills.tools.join(" · ")}</p>
             </div>
+            <div>
+              <h3 className="text-sm uppercase tracking-[0.14em] text-ink-faint">Testing &amp; team practices</h3>
+              <p className="mt-2 text-ink-muted">{skills.practices.join(" · ")}</p>
+            </div>
           </div>
         </div>
         <div>

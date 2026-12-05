@@ -5,7 +5,18 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
     <Link
       href={`/work/${study.slug}/`}
-      className="group flex flex-col rounded-2xl border border-line p-6 transition-colors hover:border-ink-faint"
+      // Hover (hover-capable pointers only: Tailwind's hover variant is gated by
+      // @media (hover: hover)) lifts the card 2 px with a soft shadow, using the
+      // CSS translate property (a transform, not layout), so the grid never
+      // shifts. Keyboard focus gets the same border emphasis plus the global
+      // focus outline, without moving. Reduced motion: no lift, no transitions.
+      className={[
+        "group flex flex-col rounded-2xl border border-line p-6",
+        "transition-[border-color,box-shadow,translate] duration-[160ms] ease-in-out motion-reduce:transition-none",
+        "hover:border-ink-faint hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/40",
+        "motion-safe:hover:-translate-y-0.5",
+        "focus-visible:border-ink-faint",
+      ].join(" ")}
     >
       <div className="flex items-center justify-between text-sm text-ink-faint">
         <span>{study.company}</span>

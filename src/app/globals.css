@@ -79,7 +79,14 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+/* Layered so an element's own rounded-* utility wins: focused cards and pills
+   keep their shape; anything without a radius gets a 4px-rounded outline. */
+@layer base {
+  :focus-visible {
+    border-radius: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
